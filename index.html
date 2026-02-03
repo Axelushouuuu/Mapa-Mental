@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagrama de Decisión - Ir a la Escuela</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #74ebd5, #9face6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            width: 360px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Botones principales */
+        .buttons button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            background-color: #6c63ff;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .buttons button:hover {
+            background-color: #554fd8;
+            transform: scale(1.03);
+        }
+
+        /* Botón reiniciar */
+        #reset {
+            display: none;
+            margin: 25px auto 0 auto;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8787);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 15px rgba(255, 107, 107, 0.4);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.4s ease;
+        }
+
+        #reset:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        #reset:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>¿Ir a la escuela?</h1>
+        <p id="question">Elige una opción para continuar</p>
+
+        <div class="buttons" id="buttons">
+            <button onclick="choosePath('online')">Online</button>
+            <button onclick="choosePath('presencial')">Presencial</button>
+        </div>
+
+        <button id="reset" onclick="resetDiagram()">Reiniciar</button>
+    </div>
+
+    <script>
+        const question = document.getElementById("question");
+        const buttons = document.getElementById("buttons");
+        const resetBtn = document.getElementById("reset");
+
+        function choosePath(path) {
+            if (path === "online") {
+                question.textContent = "Elegiste clases online. ¿Qué prefieres?";
+                buttons.innerHTML = `
+                    <button onclick="finalDecision('comodidad')">Comodidad desde casa</button>
+                    <button onclick="finalDecision('disciplina')">Más disciplina</button>
+                `;
+            } 
+            else if (path === "presencial") {
+                question.textContent = "Elegiste clases presenciales. ¿Qué te gusta más?";
+                buttons.innerHTML = `
+                    <button onclick="finalDecision('socializar')">Convivir con amigos</button>
+                    <button onclick="finalDecision('aprender')">Aprender mejor</button>
+                `;
+            }
+        }
+
+        function finalDecision(choice) {
+            let message = "";
+
+            switch (choice) {
+                case "comodidad":
+                    message = "Estudias desde casa con mayor comodidad.";
+                    break;
+                case "disciplina":
+                    message = "Organizas mejor tu tiempo y responsabilidades.";
+                    break;
+                case "socializar":
+                    message = "Disfrutas convivir y hacer amigos.";
+                    break;
+                case "aprender":
+                    message = "Te concentras mejor en el salón de clases.";
+                    break;
+            }
+
+            question.textContent = message;
+            buttons.innerHTML = "";
+            resetBtn.style.display = "block";
+        }
+
+        function resetDiagram() {
+            question.textContent = "Elige una opción para continuar";
+            buttons.innerHTML = `
+                <button onclick="choosePath('online')">Online</button>
+                <button onclick="choosePath('presencial')">Presencial</button>
+            `;
+            resetBtn.style.display = "none";
+        }
+    </script>
+</body>
+</html>
